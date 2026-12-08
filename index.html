@@ -457,7 +457,7 @@ async function renderEvent(eventId){
       (byDay[d] = byDay[d] || []).push(t);
     });
     const rows = days.filter(d => byDay[d]).map(d =>
-      `<p style="margin:6px 0"><b>${fmtDayLabel(d)}</b>：${byDay[d].sort().join("、")}</p>`).join("");
+      `<p style="margin:6px 0"><b>${fmtDayLabel(d)}</b>：${esc(byDay[d].sort().join("、"))}</p>`).join("");
     box.innerHTML = `<div class="panel">
       <h3>${esc(r.name)} 的時間</h3>
       ${rows || '<p class="note">尚未填寫任何時段。</p>'}
@@ -679,7 +679,7 @@ async function renderEvent(eventId){
     const best = Object.keys(counts).filter(k => counts[k] === maxCount).sort().slice(0, 3);
     let html = `<div class="stat"><div class="stat-n">${maxCount} 人</div><div class="stat-t">最多人有空 · ` + best.map(k => {
       const [d, t] = k.split("T");
-      return fmtDayLabel(d) + " " + t;
+      return fmtDayLabel(d) + " " + esc(t);
     }).join("、") + `</div></div>`;
     html += `<div class="legend">人數少 <span class="sw" style="background:rgba(167,139,250,.25)"></span>
       <span class="sw" style="background:rgba(167,139,250,.55)"></span>
@@ -712,7 +712,7 @@ async function renderEvent(eventId){
         const c = counts[k] || 0;
         const pct = total ? Math.round(c / total * 100) : 0;
         return `<div class="heatrow ${c === maxCount && c > 0 ? "best" : ""}" data-slot="${k}">
-          <div class="tm">${t}</div>
+          <div class="tm">${esc(t)}</div>
           <div class="bar"><i style="width:${pct}%"></i></div>
           <div class="n">${c} 人</div></div>`;
       }).join("");
@@ -722,7 +722,7 @@ async function renderEvent(eventId){
       const notAvail = responses.filter(r => !r.slots.includes(selectedSlot)).map(r => r.name);
       const [d, t] = selectedSlot.split("T");
       html += `<div class="panel">
-        <h3>${fmtDayLabel(d)} ${t}</h3>
+        <h3>${fmtDayLabel(d)} ${esc(t)}</h3>
         <p style="margin-bottom:2px"><b>有空（${avail.length} 人）</b></p>
         <div class="names">${avail.length ? avail.map(n => `<b>${esc(n)}</b>`).join("") : '<span class="note">沒有人</span>'}</div>
         <p style="margin-bottom:2px"><b>已填寫但未選此時段（${notAvail.length} 人）</b></p>
